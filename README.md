@@ -6,7 +6,7 @@ The notebook was developed for windows but should work ander linus as well.
 
 I created a conda environment based on this command:
 ```shell
-conda create -n DRS-dataset-builder python numpy pandas requests ipykernel 
+conda create -n DRS-dataset-builder python numpy pandas requests ipykernel openpyxl
 ```
 
 If you would like to use the same packages, use this commad to create the environment from the provided yaml file:
