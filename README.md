@@ -14,6 +14,8 @@ The notebook was developed for windows but should work under linux as well.
 I created a conda environment based on this command:
 ```shell
 conda create -n DRS-dataset-builder python numpy pandas requests ipykernel openpyxl
+pip install yfinance
+pip install pyarrow
 ```
 
 If you would like to use the same packages, use this commad to create the environment from the provided yaml file:
@@ -55,13 +57,53 @@ For some stocks the quarterly reported fundamentals are not quarterly data. In t
 One example for this is AMCR: It starts at 1997-06-30, 1998-06-30 and so one. The first "real" quarter is 2012-09-30. Later on there are several gaps (missing quarters) which require to be removed.
 
 For some stocks years reported fundamentals are not yearly data.  This is for example the case for Ticker E (Company name ist ENI) which has a financial year ending in december. 
-Due to unknown reasons there are yearls fundamentals reported on march 31st for the years 2014, 2015, 2016 and 2017. The reported values for these dats don't match the quarterly values and are no duplicates from the values reported in december.
+Due to unknown reasons there are yearls fundamentals reported on march 31st for the years 2014, 2015, 2016 and 2017. The reported values for these dates don't match the quarterly values and are no duplicates from the values reported in december.
 For FDX (FedEx) the fiscal year ends in May. In the income statement I found additional data reported end of december which don't match the quarters.
 For JEF (Jefferies Financial Group Inc) the fiscal year ends in November. On 2020-02-29 Balance sheet data is reported and on 2017-12-31 Income statement data.
 
+I would assume that the sum of quarterly data is euqal to the yearly reported data.
+Surprisings there are a lot of deviation. 
+The tabe shows the number of deviation for different percentage tresholds:
+|                                  |     1 |     5 |    10 |   20 |   50 |   100 |
+|:---------------------------------|------:|------:|------:|-----:|-----:|------:|
+| netIncome                        |  7360 |  4436 |  3236 | 2216 | 1132 |   648 |
+| totalRevenue                     |  8752 |  4812 |  3156 | 1792 |  672 |   272 |
+| costOfRevenue                    | 14208 |  8552 |  6104 | 3976 | 1624 |   608 |
+| grossProfit                      | 18396 | 12356 |  9844 | 7360 | 4348 |  2560 |
+| operatingIncome                  | 18332 | 11904 |  8804 | 6184 | 3568 |  2136 |
+| nonRecurring                     |  1720 |  1644 |  1580 | 1488 | 1284 |   436 |
+| ebitda                           | 27784 | 18056 | 13472 | 8852 | 3956 |  1960 |
+| totalCashFromOperatingActivities |  4656 |  3208 |  2528 | 1884 | 1120 |   572 |
+
+As is if unclear if one (ore more) of the quarterly values are incorrect or the yearly value is incorrect all four values are counted as inconsistent.
+
+## Implementation
+
+1: Section "Get List of all S&P 500 Historical Constituents"
+A list of current and historical S&P 500 constituent is downloaded from EODHD
+The list contains 822 tickers and is stored as 1_SP500HistoricalConstituents.xlsx
+The amount is smaller than in the compustat dataset which includes ... tickers.
+
+2: Section "Now do download based on SP500 Constituents list"
+Perform downloads Fundamentals, Dividends, Historical Splits and historical sock prices from four exchanges: 'US','XETRA','F','OTHER' which are store in sub folders as separate excel and / or PKL files.
+Not all data are availabe on EODHD 
+Links and status are stored in 2_SP500HistoricalConstituentsDownload.xlsx
+
+3: Section "Check Download Consistency". Check if all data were downloaded and calculate the common time span.
+Output is "3_SP500HistoricalConstituents_Consistent.xlsx" 799 of 822 entries are valid. (Valid means: "ExchangeWithLongestCommonHistory" is not equal to "NotValid")
+
+4: Section "Find GV-Keys based on ISIN" <br>
+Try to find the GV-Key for the ISIN (as ticker symbols are not unique for different providers and exchanges) For matching I use a dataframe form this project: https://github.com/Wenzhi-Ding/Std_Security_Code  Output is 4_SP500HistoricalConstituents_Consistent_GVKEY.xlsx <br>
+
+5: Section "Find remaining GVKEYS based on Compustat S&P 500 data set" <br>
+Match the remaining entries by the ticker from Compustat data set.
+Manual check is recommended as tickers are not unique over time and exchanges.
 
 
-## Results
+
+
+
+## Results (Portfolio Performance)
 
 At first I checked the performance of the portfolio comparing the results bases on stock which are identical between the provided Compustat dataset and the one generated from EODHD.
 Both files contain 32178 rows of features for ... stocks  <br>
