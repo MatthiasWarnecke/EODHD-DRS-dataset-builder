@@ -39,7 +39,7 @@ While implementing the features and comparing the values with the ones reported 
 2: There are inconsistencies in the EODHD dataset.
 
 The obviously wrong values are the following:
-X2_EPS: I found out that the split adjustment is done twice. Therefor this value is correct for stocks without any split adjustment but starts deviation over time for all other stocks.
+X2_EPS: I found out that the split adjustment is done twice. Therefor this value is correct for stocks without any split adjustment but starts deviating over time for all other stocks.
 That's why the following features are deviating as well: X5_PE, X6_PS, X10_PB, X11_PCFO
 
 There are different kind of inconsistencies in the EODHD fundamentals: <br>
@@ -241,8 +241,7 @@ Now checking the same with the data set based on EODHD file 00_MutualFundamental
 | End Date | 2017-09-01 | 2017-09-01 | 2017-09-01 | 2017-09-01 |
 
 Up to now I can't explain why the results are so much better.
-I realized that some features in the Compustat/WRDS dataset were wrong. 
-There problems were fixed. For example the split correction seems so be applied twice so P/E ratio deviated for stocks with a split history.
+Most likely it's caused by the wrong features described above in section limitations.
 
 In addition, the removal of features with more than 5% missing data causes slightly different features to be used for both data sets.
 In sector materials the two features X13_EM,X14_EVCFO are removed from the Compustat/WRDS dataset whereas all features are used for this sector in the EODHD dataset. So the results from the ML-models are based on more inputs for EODHD increasing the likelihood for better results.
