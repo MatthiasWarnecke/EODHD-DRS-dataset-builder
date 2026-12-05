@@ -266,8 +266,8 @@ The performance of the equally weighted portfolio is with more than 22% on the s
 ## Thanks to
 
 Warren Buffett, who inspired this by his ideas about fundamental analysis. <br>
-Hongyang Yang, Xiao-Yang Liu and Qingwei W for sharing the repository for "A Practical Machine Learning Approach for Dynamic Stock Recommendation" on GitHub <br>
-Wenzhi Ding for providing and updating the data set for matching ISINs with GVKEYs <br>
+[Hongyang Yang, Xiao-Yang Liu and Qingwei W](https://github.com/AI4Finance-Foundation) for sharing the repository for "A Practical Machine Learning Approach for Dynamic Stock Recommendation" on GitHub <br>
+[Wenzhi Ding](https://github.com/Wenzhi-Ding) for providing and updating the data set for matching ISINs with GVKEYs <br>
 [Lezrock1](https://github.com/Lezrock1) for the discussions on this project.
 
 
