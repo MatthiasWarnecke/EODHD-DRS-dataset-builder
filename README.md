@@ -1,4 +1,4 @@
-# EODHD-DRS-dataset-builder
+# EODHD-DSR-dataset-builder
 The long name of this project is "Building a Dataset for Dynamic-Stock-Recommendation based on EODHD API". The Compustat / WRDS based dataset for the project “Dynamic-Stock-Recommendation-Machine_Learning-Published-Paper-IEEE” ends 2017-09. This project builds a data set which is starting even before 1990 and is valid up to the latest download date.
 
 ## Motivation
@@ -13,19 +13,19 @@ The notebook was developed for windows but should work under Linux as well.
 
 I created a Conda environment based on this command:
 ```shell
-conda create -n DRS-dataset-builder python numpy pandas requests ipykernel openpyxl
+conda create -n DSR-dataset-builder python numpy pandas requests ipykernel openpyxl
 pip install yfinance
 pip install pyarrow
 ```
 
 If you would like to use the same packages, use this command to create the environment from the provided yaml file:
 ```shell
-conda env create --file DRS-dataset-builder.yml
+conda env create --file DSR-dataset-builder.yml
 ```
 
 The yaml file was created like this:
 ```shell
-conda env export --no-builds > DRS-dataset-builder.yml
+conda env export --no-builds > DSR-dataset-builder.yml
 ```
 
 You need an API key for https://eodhd.com/ to run this code. 
@@ -72,7 +72,7 @@ grossProfit = totalRevenue − costOfRevenue <br>
 operatingIncome = grossProfit - totalOperatingExpenses <br>
 
 Gaps in the time sequence: <br>
-A third limitation are gaps in the reported data but that is already known from the Compustat/WDRS dataset and must be handled by the system.
+A third limitation are gaps in the reported data but that is already known from the Compustat/WRDS dataset and must be handled by the system.
 The data processing requires at least five years of history. As a consequence, each gap causes at least five years where the related stock can't be classified and therefore can't be traded.
 
 Additional minor finding: <br>
@@ -93,7 +93,7 @@ input: download  <br>
 output:  1_SP500HistoricalConstituents.xlsx <br>
 A list of current and historical S&P 500 constituent is downloaded from EODHD.
 The output-list contains 822 tickers.
-The amount is smaller than in the Compustat/WDRS dataset which includes 1096 tickers.
+The amount is smaller than in the Compustat/WRDS dataset which includes 1096 tickers.
 
 2: Section "Now do download based on SP500 Constituents list" <br>
 input: 1_SP500HistoricalConstituents.xlsx and download <br>
